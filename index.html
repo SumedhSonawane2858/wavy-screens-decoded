@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Do Screens Look Wavy When You Take a Photo of Them?</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge">Optical Physics • Interactive Explainer</span>
+  <h1>Why Do Screens Look Wavy When You Take a Photo of Them?</h1>
+</header>
+
+<main>
+<figure class="photo" id="photo">
+  <div class="frame">
+    <img src="problem-photo.jpg" alt="A photo of a computer screen showing curved dark bands and rainbow swirls" onerror="document.getElementById('photo').classList.add('missing')">
+    <div class="ph"><span>Add your photo as <strong>problem-photo.jpg</strong> next to this file and it will appear here.</span></div>
+  </div>
+  <figcaption>To the naked eye this screen looks perfectly smooth. Through a camera, wavy dark bands and false rainbow colors appear across it.
+    <span class="credit">Photo: By <a href="https://azdle.net/2019/11/librem-5-unboxing/" target="_blank" rel="noopener">Azdle</a>, <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/86459545" target="_blank" rel="noopener">CC BY-SA 2.0</a>, via Wikimedia Commons.</span></figcaption>
+</figure>
+
+<section class="intro">
+  <p class="hook">Ever wondered why taking a photo of your laptop or TV screen makes strange curved stripes, dark waves, and rainbow swirls appear out of nowhere?</p>
+  <p>The screen isn’t flickering. Your camera is capturing an optical interference effect called a <strong>Moiré pattern</strong>.</p>
+  <p class="cta">Let’s see why that happens ↓</p>
+</section>
+
+<section aria-label="How Moiré patterns form">
+  <article class="row">
+    <div class="concept">
+      <h3>Constructive interference: bright bands</h3>
+      <p>Where the screen’s bright pixels land directly on top of the camera’s light sensors, light passes through cleanly. The image looks bright and clear in that stripe.</p>
+      <p>Drag the slider to slide the sensor grid sideways and watch the light beams.</p>
+    </div>
+    <div class="visual dark">
+      <canvas id="c1" role="img" aria-label="Screen pixels aligned with camera sensors so light passes through"></canvas>
+      <div class="ctl"><label for="s1">Sensor shift</label><input id="s1" type="range" min="0" max="1" step="0.01" value="0"></div>
+      <div class="readout" id="o1"></div>
+    </div>
+  </article>
+
+  <article class="row flip">
+    <div class="concept">
+      <h3>Destructive interference: dark bands</h3>
+      <p>Move just a millimeter along the screen and the two grids drift out of step. The dark gaps between pixels now sit over the camera’s sensors and block the light, leaving a dark band.</p>
+      <p>Try the slider: the same two grids give bright or dark results depending only on how they line up.</p>
+    </div>
+    <div class="visual dark">
+      <canvas id="c2" role="img" aria-label="Dark gaps between screen pixels covering the camera sensors and blocking light"></canvas>
+      <div class="ctl"><label for="s2">Sensor shift</label><input id="s2" type="range" min="0" max="1" step="0.01" value="0.5"></div>
+      <div class="readout" id="o2"></div>
+    </div>
+  </article>
+
+  <article class="ruler" aria-labelledby="rulerT">
+    <h3 id="rulerT">First, a simpler idea: two rulers</h3>
+    <p class="lead">Lay two rulers side by side. Ruler A has a tick mark every <strong>10.0 mm</strong>. Ruler B has a tick mark every <strong>10.5 mm</strong>. Compare the matching tick marks one by one:</p>
+    <ul class="ticks">
+      <li><strong>Tick 0:</strong> both marks line up at 0 mm. Off by 0 mm.</li>
+      <li><strong>Tick 1:</strong> A is at 10.0 mm, B is at 10.5 mm. Off by 0.5 mm.</li>
+      <li><strong>Tick 2:</strong> A is at 20.0 mm, B is at 21.0 mm. Off by 1.0 mm.</li>
+      <li><strong>Tick 10:</strong> A is at 100.0 mm, B is at 105.0 mm. Off by 5.0 mm, which is halfway between two marks on A.</li>
+    </ul>
+    <p class="lead">Neither ruler is moving. Ruler B just takes slightly bigger steps, so each of its marks lands a little further past the matching mark on A than the one before. Try it below.</p>
+    <div class="visual wide dark">
+      <canvas id="c5" role="img" aria-label="Two rulers with slightly different tick spacing, with lines joining matching ticks that drift apart"></canvas>
+      <div class="ctl"><label for="s5">Ruler B step size</label><input id="s5" type="range" min="1" max="1.1" step="0.005" value="1.05"><span class="val" id="v5"></span></div>
+      <div class="ctl"><label for="s5t">Look at tick</label><input id="s5t" type="range" min="0" max="20" step="1" value="10"><span class="val" id="t5"></span><button type="button" class="btn" id="play5">Play</button></div>
+      <div class="readout" id="o5" aria-live="polite"></div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h4>What the demo shows</h4>
+        <p>The slanted lines join tick 0 to tick 0, tick 1 to tick 1, and so on. They lean further and further as the ticks go on, because the gap between matching marks grows by the same amount every step.</p>
+        <p>Set the step size to 1.00× and the lines stay straight: the rulers match perfectly. The further from 1.00× you go, the faster the gap grows.</p>
+      </div>
+      <div class="card">
+        <h4>Why the drift wraps around</h4>
+        <p>The marks on Ruler A repeat every 10 mm, so being off by a full 10 mm looks exactly like being off by 0. The mismatch doesn’t grow forever. It cycles:</p>
+        <div class="cycle">
+          <span style="background:hsl(217,90%,80%);color:#0f1117">0% lined up</span>
+          <span style="background:hsl(217,60%,50%);color:#fff">25%</span>
+          <span style="background:hsl(217,50%,16%);border:1px solid #2a2f3e">50% halfway between</span>
+          <span style="background:hsl(217,60%,50%);color:#fff">75%</span>
+          <span style="background:hsl(217,90%,80%);color:#0f1117">100% lined up again</span>
+        </div>
+        <p>In the demo, the row of squares at the bottom fades from light to dark and back to light. That slow fade is the pattern to remember.</p>
+      </div>
+    </div>
+    <p class="lead">That slow, repeating fade between “lined up” and “not lined up” is the heart of spatial aliasing. Next we give it its proper name and see where it appears when you photograph a screen.</p>
+  </article>
+
+  <article class="row tall">
+    <div class="concept">
+      <h3>Spatial aliasing</h3>
+      <p>Spatial aliasing happens when a camera is asked to record detail that is too fine for it. The camera can’t just ignore that detail. Instead it records a wrong, much coarser pattern: slow stripes that aren’t on the screen at all.</p>
+
+      <h4>Four words you need first</h4>
+      <dl class="terms">
+        <dt>Pixel</dt>
+        <dd>One tiny dot. On a screen it is a dot of light; on a camera sensor it is a tiny light detector. Both are laid out in neat rows and columns.</dd>
+        <dt>Resolution</dt>
+        <dd>How many pixels fit into a given space. More pixels in the same space means the screen or camera can show finer detail.</dd>
+        <dt>Frequency</dt>
+        <dd>How often a pattern repeats. Thin stripes that repeat every few pixels have a high frequency. Broad bands that repeat every few hundred pixels have a low frequency.</dd>
+        <dt>Sampling</dt>
+        <dd>What a sensor does. Each sensor pixel takes one brightness reading at its own spot, and the photo is just all of those readings put together.</dd>
+      </dl>
+
+      <h4>Why the waves appear</h4>
+      <p>Think back to the rulers. Treat the screen’s stripes as Ruler A and the sensor’s pixels as Ruler B. If their spacings differ even slightly, the marks drift against each other exactly as before.</p>
+      <p>To capture a repeating pattern properly, the sensor needs at least two readings per repeat: one on a bright stripe and one on a dark one. A screen grid is so fine that its stripes repeat almost as often as the sensor’s own pixels. Each reading then lands a tiny bit further along its stripe than the last one, so the readings slowly drift from bright to dark and back to bright.</p>
+      <p>When the camera joins those readings together, it sees a slow wave. The wave is fake. It is the slow drift between two almost-equal spacings, the same trick that makes a fast-spinning wheel look like it is turning slowly or backwards in a video.</p>
+
+      <h4>Why the two spacings never match exactly</h4>
+      <p><strong>Distance.</strong> The camera lens shrinks the screen onto a tiny chip. Hold the phone 15 cm away and one screen pixel might cover 1.20 sensor pixels. Pull back to 17 cm and it covers about 1.06. Unless you are at the one exact distance where it is 1.000, there is always a fractional leftover. (These numbers are only examples.)</p>
+      <p><strong>Tilt.</strong> Even with identical spacing, tilting the phone rotates one grid against the other. Moving one pixel along the screen, the tilted grid’s lines slide sideways by about the sine of the tilt angle. At 2° that is roughly 3.5% of a pixel per step, a steady drift like the rulers’.</p>
+
+      <h4>How to read the simulation</h4>
+      <ol class="steps">
+        <li><strong>Top strip, the real screen.</strong> Fine, even stripes. The slider sets how far apart they are compared with the sensor’s pixels. At 1.00 they are exactly as far apart.</li>
+        <li><strong>Middle strip, what the sensor records.</strong> One square per sensor pixel, shaded by the brightness it measured. Ignore the top strip and look only at these squares: they fade slowly from bright to dark.</li>
+        <li><strong>Bottom line, the result.</strong> The blue line joins the readings. It is a smooth, slow wave, even though the screen has no such pattern.</li>
+      </ol>
+      <p><strong>Try this:</strong> slide toward 1.00 and the waves get wider. Slide away from it and they tighten. At exactly 1.00 every reading lands on the same spot of its stripe, so the wave disappears and the whole strip becomes one flat shade.</p>
+    </div>
+    <div class="visual dark">
+      <canvas id="c3" role="img" aria-label="A fine grid sampled by a sensor producing a large slow wave"></canvas>
+      <div class="ctl"><label for="s3">Grid pitch</label><input id="s3" type="range" min="0.8" max="1.2" step="0.005" value="0.92"></div>
+      <div class="readout" id="o3"></div>
+    </div>
+  </article>
+
+  <article class="row flip">
+    <div class="concept">
+      <h3>The rainbow effect: color Moiré</h3>
+      <p>Both the screen and the camera separate red, green, and blue into distinct sub-pixel positions. When the two grids are slightly misaligned, one color channel lines up while another gets blocked.</p>
+      <p>The result is false rainbow swirls that exist only in the photo.</p>
+    </div>
+    <div class="visual dark">
+      <canvas id="c4" role="img" aria-label="Red, green and blue sub-pixel stripes shifting out of phase and producing colored fringes"></canvas>
+      <div class="ctl"><label for="s4">Sensor shift</label><input id="s4" type="range" min="0" max="1" step="0.01" value="0.12"></div>
+    </div>
+  </article>
+  <p class="note">Strictly speaking, Moiré comes from overlapping grids and sampling rather than from light waves cancelling. The bright and dark band picture above shows the same idea.</p>
+</section>
+
+<section class="lab dark" aria-labelledby="labtitle">
+  <h2 id="labtitle">Try It Yourself: Live Moiré Simulator</h2>
+  <p>Drag the camera frame across the screen, and slightly past its edge, to compare the raw grid with the Moiré zone.</p>
+  <div class="simulator-grid">
+      <div class="canvas-wrapper" id="canvasWrapper">
+        <canvas id="moireCanvas" role="img" aria-label="Draggable camera sensor frame over a monitor pixel grid"></canvas>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch-screen"></span> Monitor / Screen Grid</div>
+          <div class="legend-item"><span class="swatch-camera"></span> Camera Sensor Frame</div>
+        </div>
+        <div class="canvas-hint">Drag the camera frame across or slightly outside the screen</div>
+      </div>
+      <aside class="controls">
+        <div class="control-group">
+          <div class="control-header"><span>Camera Tilt (Angle)</span><span class="value-tag" id="angleVal">3.5°</span></div>
+          <input type="range" id="angleSlider" min="-30" max="30" step="0.1" value="3.5" aria-label="Camera tilt" />
+        </div>
+        <div class="control-group">
+          <div class="control-header"><span>Camera Distance (Scale)</span><span class="value-tag" id="scaleVal">1.04x</span></div>
+          <input type="range" id="scaleSlider" min="0.75" max="1.35" step="0.01" value="1.04" aria-label="Camera distance" />
+        </div>
+        <div class="control-group">
+          <div class="control-header"><span>Pixel Density (Grid Pitch)</span><span class="value-tag" id="pitchVal">8 px</span></div>
+          <input type="range" id="pitchSlider" min="4" max="16" step="1" value="8" aria-label="Pixel density" />
+        </div>
+        <div class="toggle-row">
+          <label for="rgbToggle">RGB Sub-pixel Mode (Rainbows)</label>
+          <input type="checkbox" id="rgbToggle" />
+        </div>
+        <div class="toggle-row">
+          <label for="blurToggle">Anti-Aliasing Filter (Fix Moiré)</label>
+          <input type="checkbox" id="blurToggle" />
+        </div>
+        <div class="presets">
+          <button type="button" id="presetWaves">Giant Waves (2°)</button>
+          <button type="button" id="presetRainbow">Rainbow Swirl</button>
+          <button type="button" id="presetEdge">Half-Off Edge</button>
+          <button type="button" id="presetAligned">Perfectly Aligned (0°)</button>
+          <button type="button" id="resetBtn" class="primary">Reset Simulation</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer>Moiré explainer • By Sumedh Sonawane</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
